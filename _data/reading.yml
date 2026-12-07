@@ -1,6 +1,8 @@
 years:
   - year: "2026"
     books:
+      - title: The Solitudes
+        author: John Crowley
       - title: A Deepness in the Sky
         author: Vernor Vinge
         review: "Another classic. Vinge has a way with interesting and unique alien concepts, that then behave very primly and properly. Obviously that was one of the plot points in this book, but I felt the same way about *A Fire Upon the Deep*."
