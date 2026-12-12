@@ -1,16 +1,60 @@
-{% assign quote_link = nil %}
-{% if include.link %}
-  {% assign quote_link = include.link %}
-{% elsif include.book %}
-  {% assign formatted_title = include.title | replace: " ", "_" %}
-  {% assign quote_link = "/books#" | append: formatted_title %}
-{% endif %}
+{% comment %}
+  Quote block in the Quotebacks pattern:
 
-<blockquote>
+    ┌───────────────────────────────────────────────┐
+    │ quote text                                    │
+    ├───────────────────────────────────────────────┤
+    │ [icon]  Author                  Go to text →  │
+    │         Title                                 │
+    └───────────────────────────────────────────────┘
+
+  Params:
+    content  Markdown (required)
+    author   optional
+    title    optional
+    link     source URL: the backlink, and its site's favicon is the icon
+    book     "True" with no link: backlink to /books#Title, book glyph as icon
+    icon     optional image URL to use instead; "none" hides the icon
+
+  Values may use \" (or \' in single-quoted values) to escape quotes.
+{% endcomment %}
+{%- assign quote_link = nil -%}
+{%- assign quote_icon = nil -%}
+{%- assign quote_kind = nil -%}
+{%- if include.link -%}
+  {%- assign quote_link = include.link -%}
+  {%- assign quote_kind = "text" -%}
+  {%- if include.link contains "://" -%}
+    {%- assign link_parts = include.link | split: "/" -%}
+    {%- assign quote_domain = link_parts[2] | split: "@" | last | split: ":" | first -%}
+    {%- assign quote_icon = "https://www.google.com/s2/favicons?sz=64&domain=" | append: quote_domain -%}
+  {%- else -%}
+    {%- assign quote_icon = "/favicon.ico" -%}
+  {%- endif -%}
+{%- elsif include.book -%}
+  {%- assign formatted_title = include.title | replace: " ", "_" -%}
+  {%- assign quote_link = "/books#" | append: formatted_title -%}
+  {%- assign quote_kind = "book" -%}
+{%- endif -%}
+{%- if include.icon -%}
+  {%- assign quote_icon = include.icon -%}
+{%- endif -%}
+
+<blockquote class="quote"{% if quote_kind == "text" %} cite="{{ quote_link }}"{% endif %}>
   {{ include.content | markdownify }}
   <div class="quote-meta">
-    
-      {{ include.author }} — {% if quote_link %}<a href="{{ quote_link }}">{% endif %}<span style="font-style: italic;">{{ include.title }}</span>
-    {% if quote_link %}</a>{% endif %}
+    {%- if include.icon == "none" -%}
+    {%- elsif quote_icon %}
+    <span class="quote-icon"><img src="{{ quote_icon }}" alt="" width="20" height="20" loading="lazy"></span>
+    {%- elsif quote_kind == "book" %}
+    <span class="quote-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V5.5A2.5 2.5 0 0 1 7.5 3H19v14H7.5A2.5 2.5 0 0 0 5 19.5 2.5 2.5 0 0 0 7.5 22H19"/><path d="M9.5 7.5h5"/></svg></span>
+    {%- endif %}
+    <span class="quote-attrib">
+      {%- if include.author %}<span class="quote-author">{{ include.author }}</span>{% endif -%}
+      {%- if include.title %}<cite class="quote-title">{{ include.title }}</cite>{% endif -%}
+    </span>
+    {%- if quote_link %}
+    <a class="quote-backlink" href="{{ quote_link }}">Go to {{ quote_kind }}<span aria-hidden="true">&nbsp;→</span></a>
+    {%- endif %}
   </div>
 </blockquote>
