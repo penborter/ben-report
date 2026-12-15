@@ -55,3 +55,7 @@
   ref: "_photos/euro26.md"
   title: "Europe 2026"
   content: "Happy snaps from a trip to Europe in September 2026. Visited Italy (Bologna and Turin), Greece (Kastellorizo), Turkey (Istanbul and Göcek), and England (London). Shot on Fuji X-S10, with the Fuji 35mm f2.0 and 50-230mm lenses."
+- date: "2026-12-31T12:00:00+10:00"
+  type: "post"
+  ref: "_posts/2026-12-31-Reading-2026.md"
+  title: "Reading in 2026 - a review"
