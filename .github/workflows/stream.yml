@@ -9,12 +9,16 @@ on:
       - "_photos/**"
       - "_reviews/**"
       - "stream_inbox/**"
+  # Manual run, e.g. to clear a stuck stream_inbox/. Only the inbox step
+  # does anything here: with no "before" SHA the added-files diff is empty.
+  workflow_dispatch:
 
 # Allow the job to push the regenerated _data/stream.yml back.
 permissions:
   contents: write
 
-# Never react to our own commit-back (also guarded by [skip ci]).
+# Queue runs one at a time so each starts from the previous run's commit.
+# Our own commit-back is skipped by the actor guard below and [skip ci].
 concurrency: stream
 
 jobs:
@@ -25,6 +29,9 @@ jobs:
       - name: Checkout (full history for diff + git dates)
         uses: actions/checkout@v4
         with:
+          # Tip of main, not the triggering commit, so a queued run sees the
+          # previous run's commit-back and doesn't reprocess the inbox.
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -70,4 +77,9 @@ jobs:
           git config user.name  'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git commit -m "Update stream [skip ci]"
-          git push
+          # main may have moved during the run; rebase onto it and retry.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
