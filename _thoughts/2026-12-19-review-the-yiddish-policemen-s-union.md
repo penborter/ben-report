@@ -1,5 +1,5 @@
 ---
-title: Review: *The Yiddish Policemen's Union*
+title: "Review: *The Yiddish Policemen's Union*"
 ---
 
 {% include quote.html
