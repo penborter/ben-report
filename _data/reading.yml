@@ -3,6 +3,7 @@ years:
     books:
       - title: The Solitudes
         author: John Crowley
+        review: "Beautifully written and enjoyable to read, both the 'modern-day' and historical sections. This book is often labelled as 'fantasy', when really it's a story about **a** fantasy. It's almost like [*Foucault's Pendulum*](/books#Foucalts_Pendulum) but played straight, with the characters less cynical about all the fantastical elements and conspiracies. It also feels like this is less of a standalone book, and needs to be read as part of the *Ægypt* series as a whole (similar to [*The Book of the New Sun*](/books#The_Book_of_the_New_Sun)), so I shall carry on with the remaining three."
       - title: A Deepness in the Sky
         author: Vernor Vinge
         review: "Another classic. Vinge has a way with interesting and unique alien concepts, that then behave very primly and properly. Obviously that was one of the plot points in this book, but I felt the same way about *A Fire Upon the Deep*."
@@ -17,18 +18,25 @@ years:
         review: "Good, but I didn't enjoy it as much as *The Baroque Cycle*. I think this was because both are totally immersed in the setting, historically, and this was too close to the present but not relevant or nostalgic for me (too young), while the prequels' setting is so far away historically that it's almost fantastical. Anyway still a fun time with the Waterhouses and the Shaftoes."
       - title: The System of the World
         author: Neal Stephenson
+        review: "A fitting end to *The Baroque Cycle*, although really the series is about the journey, not the destination. Not quite as strong as the first two books. Daniel Waterhouse is (unfortunately) my least favourite of the three protagonists, and the book is mostly set in London. Maybe a happier, tidier, less believable end than I would have predicted; you'll be happy if you like the characters."
       - title: The Traitor
         author: Seth Dickinson
+        review: "Enjoyable but not great. File this in the 'genre' of: *cunning (female) ambassador gets one over on the empire*. In the same ballpark as [*The Imperial Radch*](/books#Ancillary_Mercy) series and the [*Teixcalaan*](/books#A_Memory_Called_Empire) series (and even something like [*The Player of Games*](/books#The_Player_Of_Games)), though not as good. It felt like it also suffered from the main character being smarter than the author, unfortunately Baru is an unconvincing savant."
       - title: On the Calculation of Volume II
         author: Solvej Balle
+        review: "A bit more movement than [*the first one*](/books#On_The_Calculation_Of_Volume), a bit livelier with more for Tara to respond to. Each one of these I read I enjoy, and they feel pretty light, but I have no desire or motivation to continue the series. Anyway, five more to go after this one."
       - title: Ancillary Mercy
         author: Ann Leckie
+        review: "All three books in the series were good, but in my opinion too small a scale to be called a 'space opera'. The whole series takes place in like four locations, with a single main character driving the bulk of the action. I think the Emperor character was interesting, but underutilised."
       - title: Ancillary Sword
         author: Ann Leckie
+        review: "See the review of [*Ancillary Mercy*](/books#Ancillary_Mercy) above."
       - title: Ancillary Justice
         author: Ann Leckie
+        review: "See the review of [*Ancillary Mercy*](/books#Ancillary_Mercy) above."
       - title: The Player of Games
         author: Iain M. Banks
+        review: "Re-read. "
       - title: Never Let Me Go
         author: Kazuo Ishiguro
       - title: The Employees
@@ -58,7 +66,7 @@ years:
         review: "A much weirder book than I was expecting, and there was a lot more poetry through the middle than I was prepared for, but excellent overall. The adventure with the Pooka and the Good Fairy is maybe the strongest part. And it still feels original and interesting, even with the rise of metafiction and author-as-character since it was written."
       - title: The Confusion
         author: Neal Stephenson
-        review: "The payoff of the masquerade ball scene at the Hotel d'Arcachon from [*Quicksilver*](/books#Quicksilver) is almost enough on its own to make the book worth reading. Plus Jack's continued adventures with alchemical gold, Eliza's continued adventures with imponderable silver, and Daniel Waterhouse is also around."
+        review: "The payoff of the masquerade ball scene at the Hotel d'Arcachon from [*Quicksilver*](/books#Quicksilver) is almost enough on its own to make the book worth reading. Plus Jack's continued adventures with alchemical gold, Eliza's continued adventures with imponderable silver, and Daniel Waterhouse is also around. *[Retroactive note: This is the best book of the series.]*"
       - title: In Pursuit of Civility
         author: Keith Thomas
         review: "Largely a collection of quotations and contemporary opinions, from the last few hundred years of Western society, on our understanding of civility, 'being civilised', and the positive and negative consequences thereof. Wide-ranging, although maybe shallower than I'd like (which is probably a necessary consequence of the range)."
@@ -71,8 +79,10 @@ years:
         review: "Really strong first half, then the second half slips away and the ideas aren't really developed. I couldn't tell if that was on purpose too, as the narrator gets more distracted by Caroline's critiques. Still, an enjoyable read, enough that I wanted to read another Spark where she sticks the landing. It reminded me conceptually a bit of B.S. Johnson."
       - title: Seven Surrenders
         author: Ada Palmer
+        review: "Re-read, see the [original review](/books#Seven_Surrenders)."
       - title: Too Like the Lightning
         author: Ava Palmer
+        review: "Re-read, see the [original review](/books#Too_Like_The_Lightning)."
       - title: The Social Construction of What?
         author: Ian Hacking
       - title: Foucault's Pendulum
