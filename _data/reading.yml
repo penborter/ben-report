@@ -1,6 +1,8 @@
 years:
   - year: "2026"
     books:
+      - title: Love & Sleep
+        author: John Crowley
       - title: The Solitudes
         author: John Crowley
         review: "Beautifully written and enjoyable to read, both the 'modern-day' and historical sections. This book is often labelled as 'fantasy', when really it's a story about **a** fantasy. It's almost like [*Foucault's Pendulum*](/books#Foucalts_Pendulum) but played straight, with the characters less cynical about all the fantastical elements and conspiracies. It also feels like this is less of a standalone book, and needs to be read as part of the *Ægypt* series as a whole (similar to [*The Book of the New Sun*](/books#The_Book_of_the_New_Sun)), so I shall carry on with the remaining three."
