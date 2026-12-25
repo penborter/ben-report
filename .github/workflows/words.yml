@@ -1,0 +1,76 @@
+name: New words
+
+on:
+  schedule:
+    # Saturday ~6am Sydney (AEST) / 7am (AEDT): fill in definitions.
+    - cron: "10 20 * * 5"
+    # Monday, same time: post one word, leaving the weekend to edit it.
+    - cron: "10 20 * * 0"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "fill = write definitions to the sheet, post = publish one word"
+        type: choice
+        options: [fill, post]
+        default: fill
+      dry_run:
+        description: "Log what would happen without changing anything"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency: words
+
+env:
+  WORDS_SHEET_ID: ${{ vars.WORDS_SHEET_ID }}
+  DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+
+jobs:
+  fill:
+    if: inputs.mode == 'fill' || github.event.schedule == '10 20 * * 5'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Define new words
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          WORDS_SCRIPT_URL: ${{ secrets.WORDS_SCRIPT_URL }}
+          WORDS_SCRIPT_SECRET: ${{ secrets.WORDS_SCRIPT_SECRET }}
+        run: python3 scripts/words.py fill $DRY_RUN
+
+  post:
+    if: inputs.mode == 'post' || github.event.schedule == '10 20 * * 0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Post the next word
+        run: python3 scripts/words.py post $DRY_RUN
+      - name: Commit if changed
+        run: |
+          git add -A _thoughts .github/words-state.json 2>/dev/null || git add -A _thoughts
+          if git diff --quiet --cached; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git commit -m "Post new word [skip ci]"
+          # main may have moved during the run; rebase onto it and retry.
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1

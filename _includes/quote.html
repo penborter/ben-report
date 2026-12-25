@@ -8,9 +8,9 @@
 
 <blockquote>
   {{ include.content | markdownify }}
+  {% if include.author or include.title %}
   <div class="quote-meta">
-    
-      {{ include.author }} — {% if quote_link %}<a href="{{ quote_link }}">{% endif %}<span style="font-style: italic;">{{ include.title }}</span>
-    {% if quote_link %}</a>{% endif %}
+      {{ include.author }}{% if include.author and include.title %} — {% endif %}{% if include.title %}{% if quote_link %}<a href="{{ quote_link }}">{% endif %}<span style="font-style: italic;">{{ include.title }}</span>{% if quote_link %}</a>{% endif %}{% endif %}
   </div>
+  {% endif %}
 </blockquote>

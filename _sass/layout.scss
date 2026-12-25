@@ -812,6 +812,13 @@ footer {
   blockquote {
     margin: 0.5rem 0 0;
   }
+
+  // Source line on a word entry that has no quote.
+  .word-source {
+    margin-top: 0.5rem;
+    font-size: 0.85em;
+    color: var(--bg-accent-1);
+  }
 }
 
 // Colour-coded type pill. --color-main / --color-bg per type use the
@@ -850,6 +857,10 @@ footer {
   --color-main: hsl(325deg 100% 70%);
   --color-bg: hsl(325deg 100% 70% / 0.1);
 }
+.stream-tag-word {
+  --color-main: hsl(38deg 95% 50%);
+  --color-bg: hsl(38deg 95% 50% / 0.1);
+}
 .stream-tag-all {
   --color-main: var(--bg-accent-1);
   --color-bg: var(--bg);
@@ -877,6 +888,7 @@ footer {
 
 .stream-filter {
   width: 100%;
+  padding-inline: 0.35em;  // six have to fit the desktop sidebar
   text-align: center;
   cursor: pointer;
   font-family: inherit;

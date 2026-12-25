@@ -51,8 +51,11 @@ layout: default
         {% assign doc = site.thoughts[idx] %}
         {% assign fname = doc.path | split: "/" | last %}
         {% assign t_date = fname | slice: 0, 10 %}
+        {% comment %} `kind: word` marks a new-word entry (scripts/words.py). {% endcomment %}
+        {% assign t_type = "note" %}{% assign t_label = "Note" %}
+        {% if doc.kind == "word" %}{% assign t_type = "word" %}{% assign t_label = "Word" %}{% endif %}
 
-        <li class="stream-item stream-note">
+        <li class="stream-item stream-{{ t_type }}">
           <div class="stream-head">
             {% if doc.title %}
               {% if doc.link %}
@@ -63,7 +66,7 @@ layout: default
             {% endif %}
             <span class="stream-head-right">
               <span class="stream-date">{{ t_date | date: "%d %b %Y" }}</span>
-              <span class="stream-tag stream-tag-note">Note</span>
+              <span class="stream-tag stream-tag-{{ t_type }}">{{ t_label }}</span>
             </span>
           </div>
           <div class="stream-body">{{ doc.content }}</div>
